@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeOS — 삶을 이해하는 돌봄</title>
+<meta name="description" content="LifeOS는 생애구술과 AI로 어르신의 삶의 맥락을 돌봄에 연결하는 생애 기반 맞춤형 시니어 케어 플랫폼입니다. 회상 자서전과 복지관용 라이프 프로파일을 하나의 구술에서 함께 만듭니다.">
+<meta property="og:title" content="LifeOS — 삶을 이해하는 돌봄">
+<meta property="og:description" content="하나의 생애구술, 두 개의 결과물. 회상 자서전과 돌봄용 라이프 프로파일.">
+<meta property="og:url" content="https://www.lifeos.ai.kr/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.lifeos.ai.kr/">
+<style>
+:root{
+  --bg:#f4f6f7; --paper:#ffffff; --ink:#20302e; --ink2:#41514e; --ink3:#6f7d7a;
+  --line:#e1e7e5; --accent:#1a7068; --accent-soft:#e4efed; --green:#c67b1e; --green-soft:#fbf0e1;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(244,246,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+nav.menu{display:flex;gap:22px;font-size:15px}
+nav.menu a{text-decoration:none;color:var(--ink2)}
+nav.menu a:hover{color:var(--accent)}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+section{padding:96px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.25;letter-spacing:-.03em;margin:0 0 24px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.35;letter-spacing:-.02em;margin:0 0 16px}
+h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:720px;margin:0 0 32px}
+.muted{color:var(--ink3);font-size:14px}
+.hero{padding:120px 0 96px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.quote-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(15,74,68,.08)}
+.quote-card p{margin:0 0 14px;font-size:17px}
+.quote-card .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--green-soft);color:var(--green);padding:3px 10px;border-radius:999px}
+.quote-card hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card p{margin:0;color:var(--ink2);font-size:15.5px}
+.num{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1.1;margin-bottom:8px}
+.band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dark{background:#0f4a44;color:#eef5f3}
+.dark .lead,.dark .card p{color:#c4dcd7}
+.dark .card{background:#145a53;border-color:#22706a}
+.dark .eyebrow{color:#f2b766}
+/* platform modules */
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:m}
+.module{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 28px 24px}
+.module .badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:14px}
+.module ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:14.5px}
+.module.loop{border-color:var(--green);background:var(--green-soft)}
+.module.loop .badge{background:var(--green);color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px}
+.flow span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
+.flow i{font-style:normal;color:var(--ink3)}
+/* channels */
+.channel h3{display:flex;gap:10px;align-items:center}
+.channel .ico{font-size:24px}
+/* outputs */
+.output{padding:36px}
+.output .who{font-size:13px;font-weight:700;color:var(--green);margin-bottom:6px}
+.output ul{padding-left:18px;color:var(--ink2);margin:14px 0 0}
+/* demo */
+.demo{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.ctrl label{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;min-height:300px}
+.sheet ol{padding-left:20px;margin:12px 0 0}
+.sheet li{margin-bottom:12px}
+.sheet .src{display:block;font-size:12.5px;color:var(--ink3)}
+.kakao{background:#bacee0;border-radius:var(--radius);padding:20px}
+.bubble{background:#fee500;border-radius:4px 14px 14px 14px;padding:12px 14px;max-width:88%;font-size:15px;margin-bottom:8px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--paper);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e4efed;font-size:13.5px;color:var(--ink2)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.road .card .when{font-weight:800;color:var(--accent);font-size:14px}
+.partners{display:flex;flex-wrap:wrap;gap:10px}
+.partners span{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;font-size:14px}
+.prod{display:flex;flex-direction:column;gap:10px}
+.prod .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.prod .links a{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent-soft);border-radius:999px;padding:6px 14px}
+.prod .links a:hover{background:var(--accent-soft)}
+.prod .who{font-size:13px;font-weight:700;color:var(--green)}
+footer{padding:48px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:900px){
+  nav.menu{display:none}
+  .hero-grid,.demo{grid-template-columns:1fr}
+  .g3,.g4,.modules,.road{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  section{padding:72px 0}
+  .g2,.g3,.g4,.modules,.road{grid-template-columns:1fr}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Life<span>OS</span></a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="#why">왜 LifeOS인가</a>
+      <a href="#platform">플랫폼</a>
+      <a href="#interview">인터뷰</a>
+      <a href="#outputs">결과물</a>
+      <a href="#demo">질문지 체험</a>
+      <a href="#products-os">제품</a>
+      <a href="#roadmap">로드맵</a>
+    </nav>
+    <a class="btn" href="#contact">도입 문의</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">생애 기반 맞춤형 시니어 케어 플랫폼</p>
+      <h1>건강 기록에는 없는<br>그분의 <span style="color:var(--accent)">삶</span>을<br>돌봄에 연결합니다</h1>
+      <p class="lead">LifeOS는 어르신의 생애구술을 AI로 정리해, 가족에게는 <b>회상 자서전</b>을, 복지 현장에는 <b>1장 라이프 프로파일</b>을 함께 만들어 드립니다. 하나의 이야기, 두 개의 결과물.</p>
+      <div class="cta">
+        <a class="btn" href="#platform">플랫폼 살펴보기</a>
+        <a class="btn ghost" href="#demo">질문지 초안 만들어 보기</a>
+      </div>
+    </div>
+    <div class="quote-card" aria-label="구술에서 돌봄정보로">
+      <span class="tag">구술 원문</span>
+      <p>“할머니라고 부르지 않고 내 이름을 불러 준다. 그게 좋다.”</p>
+      <span class="tag" style="background:var(--accent-soft);color:var(--accent)">돌봄 활용</span>
+      <p style="margin-top:10px">원하는 호칭 사용 · 존중</p>
+      <hr>
+      <span class="tag">구술 원문</span>
+      <p>“같이 다니던 사람들이 안 가니 나 혼자서는 못 하겠더라.”</p>
+      <span class="tag" style="background:var(--accent-soft);color:var(--accent)">돌봄 활용</span>
+      <p style="margin:10px 0 0">활동 참여 시 동료와 함께 배정</p>
+      <p class="muted" style="margin-top:16px;font-size:12.5px">2026년 11월 생애구술 워크숍 실제 진술 (성명 비공개)</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Why LifeOS</p>
+    <h2>현장은 그분의 혈압은 알지만,<br>무엇을 좋아하셨는지는 모릅니다</h2>
+    <p class="lead">돌봄 종사자 84명에게 물었습니다. 건강 정보는 쉽게 확인하지만, 삶의 맥락은 돌봄에 쓸 수 있는 형태로 남아 있지 않았습니다.</p>
+    <div class="grid g4">
+      <div class="card"><div class="num">13.1%</div><p>생애 경험·가치관을 쉽게 확인한다는 응답 (건강·복약은 81.0%)</p></div>
+      <div class="card"><div class="num">54.8%</div><p>최근 6개월, 어르신의 생애·선호를 몰라 돌봄 결정에 어려움을 겪음</p></div>
+      <div class="card"><div class="num">78.6%</div><p>정리된 생애정보 자료가 있다면 활용하겠다</p></div>
+      <div class="card"><div class="num">66.7%</div><p>원하는 형태는 ‘한 장 요약’ — 짧고 검수된 결과물</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px">조사: 2026.11.13~20 돌봄 현장 종사자 온라인 설문 84명(15문항). 확률표본이 아닌 탐색 조사입니다.</p>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="wrap">
+    <p class="eyebrow">Platform</p>
+    <h2>삶의 이야기를 모으고, 묻고, 남기는 운영체계</h2>
+    <p class="lead">30년 인터뷰 작가의 생애구술 방법론을 질문뱅크와 데이터 규격으로 표준화하고, AI가 그 과정을 돕습니다. 모든 결과는 원문 근거와 함께 사람이 검수합니다.</p>
+
+    <div class="modules">
+      <div class="module">
+        <div class="badge">1</div>
+        <h3>멀티모달 입력기</h3>
+        <p>사진·영상·음성·문서·카톡 대화 내보내기까지 폴더째 올리면, AI가 중복을 걸러내고 촬영일·장소를 읽어 시간순으로 정리합니다.</p>
+        <ul><li>음성 구술 자동 전사</li><li>비어 있는 시기 탐지 · 추가 자료 요청</li><li>업로드 단계 가명 처리</li></ul>
+      </div>
+      <div class="module">
+        <div class="badge">2</div>
+        <h3>인물 매트릭스</h3>
+        <p>모인 자료에서 생애단계·관계·직업·취향·강점을 한 장의 인물맵으로 펼치고, 그분의 인물 유형을 진단합니다.</p>
+        <ul><li>생애지도 · 관계도</li><li>취향·관계·강점·지원 욕구 4범주</li><li>아직 묻지 않은 ‘빈자리’ 발견</li></ul>
+      </div>
+      <div class="module">
+        <div class="badge">3</div>
+        <h3>질문지 초안 생성</h3>
+        <p>인물 매트릭스의 빈자리를 질문뱅크에서 골라 채워, 그분만을 위한 질문지 초안을 만듭니다. 진행자가 다듬어 확정합니다.</p>
+        <ul><li>질문 순서·표현 개인화</li><li>본인 사진을 붙인 회상 질문</li><li>회기별 주제·회상 매개 추천</li></ul>
+      </div>
+      <div class="module">
+        <div class="badge">4</div>
+        <h3>질문뱅크</h3>
+        <p>회기 주제, 회상 매개(카드·노래·그림), 생애단계, 돌봄정보 범주로 분류된 생애구술 질문 체계입니다.</p>
+        <ul><li>“그 시절, 나” · “일하며 살아온 날들” · “지금, 그리고 남기고 싶은 것”</li><li>과거 경험 → 현재 바람 질문 구조</li></ul>
+      </div>
+      <div class="module">
+        <div class="badge">5</div>
+        <h3>추출 · 검수</h3>
+        <p>구술에서 돌봄정보를 뽑아 원문 근거와 확인 상태를 붙입니다. 당사자와 담당자가 확인한 정보만 돌봄에 쓰입니다.</p>
+        <ul><li>9개 항목 데이터 규격</li><li>즉시 반영 / 추가 확인 / 돌봄과 무관 / 공유 부적절</li></ul>
+      </div>
+      <div class="module loop">
+        <div class="badge">↻</div>
+        <h3>질문뱅크 업데이트</h3>
+        <p>인터뷰마다 어떤 질문이 이야기를 열었는지, 어떤 질문이 빈자리를 남겼는지 기록해 질문뱅크를 계속 고도화합니다.</p>
+        <ul><li>응답 품질 기반 질문 개선</li><li>관찰 메모로 프로파일 갱신 제안</li><li>돌봄로봇 대화에서 발견한 새 이야기 반영</li></ul>
+      </div>
+    </div>
+
+    <div class="flow" aria-label="서비스 흐름">
+      <span>생애자료 수집</span><i>→</i><span>인물 매트릭스</span><i>→</i><span>질문지 초안</span><i>→</i><span>생애구술 인터뷰</span><i>→</i><span>AI 전사·추출</span><i>→</i><span>당사자·담당자 검수</span><i>→</i><span>자서전 · 프로파일</span><i>→</i><span>질문뱅크 업데이트</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEW CHANNELS -->
+<section id="interview" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Interview</p>
+    <h2>그분께 가장 편한 방식으로 묻습니다</h2>
+    <p class="lead">같은 질문뱅크, 같은 데이터 규격. 인터뷰 채널이 달라도 결과는 하나의 생애 기록으로 모입니다.</p>
+    <div class="grid g4">
+      <div class="card channel"><h3><span class="ico">🤝</span>대면 인터뷰</h3><p>전문 진행자가 복지관·경로당에서 회상카드·노래·그림으로 집단 회상 워크숍과 개별 인터뷰를 진행합니다.</p></div>
+      <div class="card channel"><h3><span class="ico">📞</span>비대면 인터뷰</h3><p>전화·화상으로 멀리 계신 어르신이나 이동이 어려운 분을 인터뷰하고, 녹음은 자동 전사됩니다.</p></div>
+      <div class="card channel"><h3><span class="ico">🤖</span>돌봄로봇 기반</h3><p>AI 안부서비스·돌봄로봇에 회상 질문과 화제를 공급하고, 대화에서 나온 새 이야기를 담당자 확인 후 프로파일에 반영합니다.</p></div>
+      <div class="card channel"><h3><span class="ico">💬</span>카톡 질문 기반</h3><p>매주 한 통, 본인 사진이 붙은 질문을 카카오톡으로 보냅니다. 음성으로 답하고, 자녀가 대신 묻고 댓글을 남깁니다.</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px;color:#9fc4bd">돌봄로봇 연계는 제안·검토 단계입니다. LifeOS는 대면 돌봄을 대체하지 않고 보완합니다.</p>
+  </div>
+</section>
+
+<!-- OUTPUTS -->
+<section id="outputs">
+  <div class="wrap">
+    <p class="eyebrow">Outputs</p>
+    <h2>하나의 구술, 두 개의 결과물</h2>
+    <p class="lead">기록집을 만들고 끝나던 생애기록을, 돌봄 현장에서 계속 쓰이는 정보로 바꿉니다.</p>
+    <div class="grid g2">
+      <div class="card output">
+        <div class="who">어르신 · 가족에게</div>
+        <h3>회상 자서전</h3>
+        <p>어린 시절의 기억, 일하며 살아온 날들, 지금의 바람을 담은 생애기록집. 공개본과 비공개본을 나누어 만들 수 있습니다.</p>
+        <ul>
+          <li>집단 회상 워크숍 공동 기록집</li>
+          <li>개인 자서전 (개별 구술)</li>
+          <li>30주 카톡 질문으로 완성하는 가족 자서전</li>
+        </ul>
+      </div>
+      <div class="card output">
+        <div class="who">복지관 · 돌봄 현장에</div>
+        <h3>복지관용 라이프 프로파일</h3>
+        <p>취향·관계·강점·지원 욕구를 원문 근거와 함께 정리한 1장 요약. 기존 전산을 대체하지 않고 서식으로 연계합니다.</p>
+        <ul>
+          <li>선호 호칭, 신체 접촉 전 동의 같은 존중의 단서</li>
+          <li>대화 주제 · 정서 변화 징후</li>
+          <li>관찰 메모 기반 갱신 (구독)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Try it</p>
+    <h2>인물 매트릭스 → 질문지 초안</h2>
+    <p class="lead">어르신의 정보를 몇 가지 고르면, 질문뱅크에서 질문을 골라 초안을 만드는 과정을 미리 볼 수 있습니다. (예시 질문입니다)</p>
+    <div class="demo">
+      <div class="ctrl">
+        <label>인터뷰 채널</label>
+        <div class="chips" data-group="channel">
+          <button class="chip" aria-pressed="true" data-v="face">대면</button>
+          <button class="chip" aria-pressed="false" data-v="remote">비대면</button>
+          <button class="chip" aria-pressed="false" data-v="robot">돌봄로봇</button>
+          <button class="chip" aria-pressed="false" data-v="kakao">카톡</button>
+        </div>
+        <label>회기 주제</label>
+        <div class="chips" data-group="theme">
+          <button class="chip" aria-pressed="true" data-v="young">그 시절, 나</button>
+          <button class="chip" aria-pressed="false" data-v="work">일하며 살아온 날들</button>
+          <button class="chip" aria-pressed="false" data-v="now">지금, 남기고 싶은 것</button>
+        </div>
+        <label>인물 매트릭스에서 발견한 빈자리</label>
+        <div class="chips" data-group="gap" data-multi="1">
+          <button class="chip" aria-pressed="true" data-v="taste">취향·활동</button>
+          <button class="chip" aria-pressed="false" data-v="rel">관계</button>
+          <button class="chip" aria-pressed="true" data-v="strength">강점</button>
+          <button class="chip" aria-pressed="false" data-v="need">지원 욕구</button>
+        </div>
+      </div>
+      <div class="sheet" id="sheet" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT FAMILY -->
+<section id="products-os">
+  <div class="wrap">
+    <p class="eyebrow">Products</p>
+    <h2>하나의 생애 엔진, 두 개의 OS</h2>
+    <p class="lead">같은 질문뱅크와 데이터 규격 위에서, 기록하는 사람과 돌보는 사람을 위한 제품을 따로 만듭니다.</p>
+    <div class="grid g2">
+      <div class="card prod">
+        <div class="who">작가 · 인터뷰어 · 가족</div>
+        <h3>LifeOS — 자서전 집필 지원 OS</h3>
+        <p>자료 수집부터 인물 진단, 질문지, 인터뷰 현장, 출판까지. 삶을 정리하고 기록하는 과정을 하나의 OS로 지원합니다. Studio · Interview · Manager.</p>
+        <div class="links"><a href="https://mistall2-beep.github.io/claude-project/lifeos/">제품 소개</a><a href="https://mistall2-beep.github.io/claude-project/lifeos/lifeos-demo/">인터뷰 코파일럿 데모</a></div>
+      </div>
+      <div class="card prod">
+        <div class="who">복지관 · 지자체 · 돌봄기관</div>
+        <h3>Life CareOS — Private AI 돌봄 운영체제</h3>
+        <p>기관 내부의 Private AI가 흩어진 기록을 한 사람에 대한 이해(Life Care Profile)로 바꿉니다. 개인정보는 기관 안에 머뭅니다.</p>
+        <div class="links"><a href="https://mistall2-beep.github.io/claude-project/lifecareos/">제품 소개</a><a href="https://mistall2-beep.github.io/claude-project/lifecareos/app.html">운영 콘솔 데모</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="wrap">
+    <p class="eyebrow">Field</p>
+    <h2>현장에서 먼저 확인했습니다</h2>
+    <p class="lead">2026년 11월, 서울 마포 성산동노인정 어르신 다섯 분과 3회기 생애구술 워크숍을 열었습니다.</p>
+    <div class="grid g3">
+      <div class="card"><div class="num">21건</div><p>구술 원고에서 수작업으로 추출한 돌봄정보 (근거 수준 높음 16 · 중간 5). 모든 항목에 원문 근거와 확인 질문을 붙였습니다.</p></div>
+      <div class="card"><div class="num">약 100쪽</div><p>생애모음집 「우리가 살아온 이야기」 원고. 기록의 성과가 먼저 당사자에게 돌아가도록 했습니다.</p></div>
+      <div class="card"><div class="num">89명</div><p>돌봄 현장 종사자 조사 (온라인 84 · 오프라인 5). 결론: 1장 요약, 입력 최소화.</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px">추출 정보의 실제 돌봄 적용 효과는 2027년 1분기 실증(어르신 30명)에서 검증합니다.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2>서비스</h2>
+    <table>
+      <thead><tr><th>서비스</th><th>대상</th><th>구성</th></tr></thead>
+      <tbody>
+        <tr><td><b>기관형 회상 프로그램</b></td><td>노인복지관 · 재가 · 요양기관</td><td>2주 2회 회상 워크숍 + 공동 생애기록집 + 참여자별 라이프 프로파일</td></tr>
+        <tr><td><b>프로파일 관리 · 갱신 구독</b></td><td>복지기관 · 지자체</td><td>관찰 메모를 AI가 기존 프로파일과 비교해 갱신 제안, 확인된 것만 반영</td></tr>
+        <tr><td><b>개인 자서전</b></td><td>어르신 · 가족</td><td>개별 생애구술 인터뷰 + 개인 생애기록집</td></tr>
+        <tr><td><b>우리들 오늘의 질문</b></td><td>자녀 · 가족</td><td>사전 2주 자료수집·인물 진단 + 30주 카톡 질문 → 전문작가 감수 가족 자서전</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:16px">가격과 세부 구성은 실증 결과에 따라 정해집니다. 도입 상담을 통해 안내해 드립니다.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy">
+  <div class="wrap">
+    <p class="eyebrow">Trust</p>
+    <h2>삶의 이야기는 가장 민감한 정보입니다</h2>
+    <div class="grid g4" style="margin-top:28px">
+      <div class="card"><h3>목적별 선택 동의</h3><p>무엇에 쓰일지 고르고 동의한 뒤에만 수집합니다.</p></div>
+      <div class="card"><h3>가명 처리</h3><p>업로드 단계에서 가명 처리하고 접근 권한을 제한합니다.</p></div>
+      <div class="card"><h3>민감정보 최소화</h3><p>건강·가족사는 돌봄에 꼭 필요할 때만 별도 동의로 다룹니다.</p></div>
+      <div class="card"><h3>열람·수정·삭제</h3><p>당사자는 언제든 자신의 기록을 보고 고치고 지울 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Roadmap</p>
+    <h2>정서적 돌봄 플랫폼으로</h2>
+    <p class="lead">신체 돌봄 정보를 보완해, 어르신이 말로 다 하지 못하는 삶의 맥락까지 이해하는 돌봄을 지향합니다.</p>
+    <div class="road">
+      <div class="card"><div class="when">2026 – 2027.3</div><h3>검증</h3><p>현장 조사·구술 워크숍, 어르신 30명 MVP 실증, AI 추출 정확도 검증</p></div>
+      <div class="card"><div class="when">2027 – 2028</div><h3>확산</h3><p>기관형 프로그램·가족형 서비스 출시, 프로파일 갱신 구독</p></div>
+      <div class="card"><div class="when">2029 – 2030</div><h3>연계</h3><p>돌봄로봇·AI 안부서비스에 회상 질문 공급, 대화 요약과 프로파일 연동</p></div>
+      <div class="card"><div class="when">2031 –</div><h3>글로벌</h3><p>재외동포 한국어 질문뱅크, 일본 등 초고령 국가 돌봄기관과 제휴 검토</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / PARTNERS -->
+<section id="about">
+  <div class="wrap grid g2" style="gap:48px">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>30년 동안 사람의 이야기를 들어 왔습니다</h2>
+      <p class="lead" style="font-size:17px">LifeOS의 창업자는 약 30년간 인터뷰 작가로 일하며 수많은 어르신의 생애를 구술로 기록해 왔습니다. 생애 이야기에는 그분이 원하는 도움의 방식, 좋아하는 활동, 지켜 드려야 할 존엄의 단서가 담겨 있다는 것을 현장에서 배웠습니다. LifeOS는 그 경험을 누구나 쓸 수 있는 체계로 만듭니다.</p>
+      <p class="muted">2026 모두의 창업 프로젝트 · 멘토기관 단국대학교 창업교육센터</p>
+    </div>
+    <div>
+      <p class="eyebrow">With</p>
+      <h3 style="margin-bottom:16px">함께한 현장과 기관</h3>
+      <div class="partners">
+        <span>성산동노인정</span><span>개똥이네책방</span><span>수수책방</span><span>울림두레사회적협동조합</span><span>마포희망나눔</span><span>신곡노인종합복지관</span><span>전국간호요양센터</span><span>경기도사회서비스원</span><span>동작구 정책보좌관실</span>
+      </div>
+      <p class="muted" style="margin-top:14px">1R 현장 활동·설문·자문에 협조해 주신 곳입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="band">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow">Contact</p>
+    <h2>우리 기관에서 시작해 보세요</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">회상 프로그램을 운영하는 복지기관, 실증에 함께할 지자체·돌봄기업, 부모님의 이야기를 남기고 싶은 가족 모두 환영합니다.</p>
+    <!-- TODO: 실제 문의 이메일 또는 신청 폼 주소로 바꿔 주세요 -->
+    <a class="btn" href="mailto:contact@lifeos.ai.kr">contact@lifeos.ai.kr</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">LifeOS</b> · 생애 기반 맞춤형 시니어 케어 플랫폼</div>
+    <div>© 2026 LifeOS · www.lifeos.ai.kr</div>
+  </div>
+</footer>
+
+<script>
+const BANK = {
+  young: {
+    taste:   ["어릴 때 가장 좋아하던 노래는 무엇이었나요? 한 소절 불러 주실 수 있을까요?", "그 시절 자주 하던 놀이는 무엇이었나요?"],
+    rel:     ["어릴 적 가장 가깝게 지낸 사람은 누구였나요?", "형제자매 중 누구와 가장 잘 맞으셨어요?"],
+    strength:["어렸을 때 칭찬을 가장 많이 들은 일은 무엇이었나요?"],
+    need:    ["그 시절처럼 지금도 해 보고 싶은 일이 있으신가요?"]
+  },
+  work: {
+    taste:   ["일하면서 가장 즐거웠던 순간은 언제였나요?"],
+    rel:     ["함께 일하며 의지가 되었던 사람은 누구였나요?", "일터에서 어떤 호칭으로 불리셨나요? 지금은 어떻게 불리고 싶으세요?"],
+    strength:["힘든 고비를 어떻게 넘기셨어요?", "지금까지도 자랑스러운 일은 무엇인가요?"],
+    need:    ["그때 익힌 솜씨 중에 지금도 나누고 싶은 것이 있으세요?"]
+  },
+  now: {
+    taste:   ["요즘 하루 중 가장 기다려지는 시간은 언제인가요?", "다시 가 보고 싶은 곳이 있으세요?"],
+    rel:     ["요즘 누구와 함께 있을 때 마음이 편하세요?", "혼자보다 같이 하면 더 좋은 활동이 있으세요?"],
+    strength:["주변 사람들에게 해 주실 때 기분 좋은 일은 무엇인가요?"],
+    need:    ["누가 도와줄 때 어떻게 해 주면 가장 편하세요?", "몸이 불편할 때 먼저 말해 줬으면 하는 것이 있으세요?"]
+  }
+};
+const CH = {
+  face:  {name:"대면 인터뷰", tip:"회상카드·노래·그림을 함께 준비하세요."},
+  remote:{name:"비대면 인터뷰", tip:"녹음 동의를 먼저 받고, 질문은 한 번에 하나씩 천천히 읽어 주세요."},
+  robot: {name:"돌봄로봇 대화", tip:"하루 한 가지 화제로 짧게 나누고, 새 이야기는 담당자 확인 후 반영합니다."},
+  kakao: {name:"카톡 질문", tip:"매주 한 통, 본인 사진을 붙여 보냅니다. 음성 답변도 받습니다."}
+};
+const LABEL = {taste:"취향·활동", rel:"관계", strength:"강점", need:"지원 욕구"};
+const state = {channel:"face", theme:"young", gap:new Set(["taste","strength"])};
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const el = document.getElementById("sheet");
+  const qs = [];
+  state.gap.forEach(g => BANK[state.theme][g].forEach(q => qs.push({q, g})));
+  if(!qs.length){ el.innerHTML = '<p class="muted">빈자리를 하나 이상 골라 주세요.</p>'; return; }
+  const c = CH[state.channel];
+  if(state.channel === "kakao"){
+    el.innerHTML = `<h3>${c.name} · 이번 주 질문 미리보기</h3><div class="kakao">${
+      qs.slice(0,3).map(x => `<div class="bubble">📷 [본인 사진]<br>${esc(x.q)}</div>`).join("")
+    }</div><p class="muted" style="margin-top:12px">${c.tip}</p>`;
+  } else {
+    el.innerHTML = `<h3>질문지 초안 · ${c.name}</h3><ol>${
+      qs.map(x => `<li>${esc(x.q)}<span class="src">질문뱅크 · ${LABEL[x.g]}</span></li>`).join("")
+    }</ol><p class="muted">${c.tip} 진행자가 검토해 확정합니다.</p>`;
+  }
+}
+document.querySelectorAll(".chips").forEach(group => {
+  const key = group.dataset.group, multi = group.dataset.multi;
+  group.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    if(multi){
+      const on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on);
+      on ? state.gap.add(b.dataset.v) : state.gap.delete(b.dataset.v);
+    } else {
+      group.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+      state[key] = b.dataset.v;
+    }
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
